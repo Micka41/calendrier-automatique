@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construit les livrables dans dist/ : paquet .deb et executable Windows.
+# Construit les livrables dans dist/ : paquet .deb, executable Windows et son installateur.
 # Usage : ./construire.sh [linux|windows|tout]   (Android : ./android/construire.sh)
 # La premiere compilation telecharge et compile wxWidgets : comptez un moment.
 set -euo pipefail
@@ -21,6 +21,7 @@ command -v cmake >/dev/null || ko "sudo apt install cmake ninja-build g++ libcla
 pkg-config --exists gtk+-3.0 || ko "sudo apt install libgtk-3-dev libpng-dev libgl1-mesa-dev libglu1-mesa-dev libxkbcommon-dev libexpat1-dev"
 if [ "$CIBLE" != linux ]; then
   command -v x86_64-w64-mingw32-gcc >/dev/null || ko "sudo apt install gcc-mingw-w64-x86-64"
+  command -v makensis >/dev/null || ko "sudo apt install nsis"
   command -v cargo-zigbuild >/dev/null || ko "pip install cargo-zigbuild ziglang==0.14.1"
   [ -d "$(rustc --print sysroot)/lib/rustlib/$WIN" ] || ko "rustup target add $WIN"
   # Zig 0.15 et suivants n'ont plus vswscanf, dont wxWidgets a besoin.
@@ -91,4 +92,8 @@ else
   cargo zigbuild --release --target "$WIN"
   cp "$SORTIE/$WIN/release/$NOM.exe" "dist/$NOM.exe"
   ok "dist/$NOM.exe"
+  INSTALLATEUR="$PWD/dist/${NOM}_${VERSION}_installation.exe"
+  makensis -V2 -DVERSION="$VERSION" -DEXE="$PWD/dist/$NOM.exe" -DSORTIE="$INSTALLATEUR" \
+    paquet/installation.nsi
+  ok "dist/${NOM}_${VERSION}_installation.exe"
 fi

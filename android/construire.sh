@@ -66,6 +66,8 @@ APK="dist/${NOM}_$VERSION.apk"
 if [ -n "${CLE_ANDROID:-}" ]; then
   [ -f "$CLE_ANDROID" ] || ko "cle introuvable : $CLE_ANDROID"
   : "${CLE_ANDROID_MDP:?mot de passe de la cle manquant}"
+  # Un secret colle a la main peut finir par un retour a la ligne.
+  CLE_ANDROID_MDP="$(tr -d '[:space:]' <<< "$CLE_ANDROID_MDP")"
 else
   # Chaque machine a sa propre cle d'essai : cet APK ne pourra pas remplacer le vrai.
   echo "Pas de cle (voir android/cle.sh) : APK d'essai, a ne pas publier."

@@ -18,7 +18,9 @@ sous Linux, Win32 sous Windows. Elle suit donc le thème, les polices et les dia
 
 - **Linux** (Mint 22, Ubuntu 24.04, Debian 13 ou plus récent) :
   `sudo apt install ./calendrier-auto_*_amd64.deb`
-- **Windows 10/11 64 bits** : `calendrier-auto.exe` se lance directement, sans installation.
+- **Windows 10/11 64 bits** : `calendrier-auto_*_installation.exe` installe l'application pour
+  l'utilisateur, sans droits d'administrateur. `calendrier-auto.exe` se lance directement, sans
+  installation.
 - **Android 10 ou plus récent** (64 bits) : ouvrir `calendrier-auto_*.apk` et autoriser
   l'installation depuis cette source.
 
@@ -67,7 +69,7 @@ rapides.
 Pour Windows depuis Linux, il faut en plus :
 
 ```bash
-sudo apt install gcc-mingw-w64-x86-64
+sudo apt install gcc-mingw-w64-x86-64 nsis
 rustup target add x86_64-pc-windows-gnu
 python3 -m venv ~/.zig && . ~/.zig/bin/activate
 pip install cargo-zigbuild ziglang==0.14.1   # Zig 0.15 et suivants ne conviennent pas
@@ -83,7 +85,8 @@ bibliothèque. L'interface (`android/src/`) est en Kotlin ; les calculs et les f
 l'application de bureau, par l'intermédiaire de `android/coeur/`.
 
 Android n'accepte une mise à jour que si elle porte la même signature. À faire une seule fois,
-après avoir créé le dépôt GitHub : `./android/cle.sh` crée la clé et la confie à GitHub. Sans elle,
+après avoir créé le dépôt GitHub : `./android/cle.sh` crée la clé et la confie à GitHub, ou
+indique quoi coller sur le site si `gh` n'est pas installé. Sans elle,
 on obtient un APK d'essai, qui n'est pas publié.
 
 ### Avec GitHub
