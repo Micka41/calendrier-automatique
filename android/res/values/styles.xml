@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Thème du téléphone (One UI, Material…), clair ou sombre selon ses réglages. -->
-    <style name="Theme" parent="@android:style/Theme.DeviceDefault.DayNight" />
+    <style name="Theme" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <!-- Barre d'état de la couleur du fond, et non bleue. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/clair</item>
+    </style>
+    <bool name="clair">true</bool>
     <color name="fond_icone">#1565C0</color>
 </resources>

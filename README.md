@@ -7,7 +7,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/stargazers)
 [![Construire](https://github.com/Micka41/calendrier-automatique/actions/workflows/construire.yml/badge.svg)](https://github.com/Micka41/calendrier-automatique/actions/workflows/construire.yml)
 
-[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/micka41 "Buy Me A Coffee") [<img style="background:#ccc;border-radius:10px" alt="PayPal" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-color.svg" width="200" height="40px" />](https://paypal.me/mpicaud41)
+[<img alt="Buy Me A Coffee" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="40">](https://www.buymeacoffee.com/micka41 "Buy Me A Coffee") [<img style="background:#ccc;border-radius:10px" alt="PayPal" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-color.svg" width="200" height="40px" />](https://paypal.me/mpicaud41)
 
 Calendrier de travail posté pour Linux, Windows et Android, d'après les versions Delphi (5.33) et C#.
 

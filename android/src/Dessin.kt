@@ -21,6 +21,9 @@ class Style(val texte: Int, val accent: Int, val sombre: Boolean, val dp: Float)
     val vacances = if (sombre) 0xFF5A5A5A.toInt() else 0xFFD3D3D3.toInt()
     val rouge = if (sombre) 0xFFFF8A80.toInt() else 0xFFD00000.toInt()
     val trait = if (sombre) 0xFF606060.toInt() else 0xFFB0B0B0.toInt()
+
+    /** Repères tracés sur les postes : l'accent du thème sombre y serait trop pâle. */
+    val repere = if (encreSur(accent) == Color.WHITE) accent else 0xFF0B57D0.toInt()
 }
 
 fun encreSur(couleur: Int): Int {
@@ -129,7 +132,7 @@ class Dessin(private val style: Style) {
         for (j in annee.mois(mois)) jour(c, g.case(j.date.dayOfMonth), annee, j, aujourdhui)
         for (d in choisis) {
             if (d.year == annee.annee && d.monthValue == mois) {
-                entourer(c, g.case(d.dayOfMonth), style.accent, 3 * dp)
+                entourer(c, g.case(d.dayOfMonth), style.repere, 3 * dp)
             }
         }
     }
@@ -176,7 +179,7 @@ class Dessin(private val style: Style) {
                     corps.width() - 4 * dp, e)
             }
             if (j.perso) {
-                fond.color = style.accent
+                fond.color = style.repere
                 c.drawCircle(corps.right - 6 * dp, corps.top + 6 * dp, 3.5f * dp, fond)
             }
         }
@@ -215,7 +218,13 @@ class Dessin(private val style: Style) {
             // Six semaines partout, pour des cases de même taille d'un mois à l'autre.
             val premier = LocalDate.of(annee.annee, m, 1)
             val semaines = (premier.dayOfWeek.value - 1 + premier.lengthOfMonth() + 6) / 7
-            val haut = r.top + titre
+            val lettres = titre * 0.7f
+            JOURS.forEachIndexed { i, nom ->
+                ecrire(c, nom.take(1).uppercase(), r.left + (i + 0.5f) * r.width() / 7,
+                    r.top + titre + lettres / 2, lettres * 0.8f, r.width() / 7,
+                    if (i == 6) style.rouge else style.texte)
+            }
+            val haut = r.top + titre + lettres
             val bas = haut + (r.bottom - haut) * semaines / 6
             val g = Grille(RectF(r.left, haut, r.right, bas), premier)
             for (j in annee.mois(m)) petitJour(c, g.case(j.date.dayOfMonth), annee, j, aujourdhui)
@@ -240,7 +249,7 @@ class Dessin(private val style: Style) {
         if (j.vacances != null) {
             remplir(c, RectF(r.left, r.bottom - 2 * dp, r.right, r.bottom), 0xFF808080.toInt())
         }
-        if (j.date == aujourdhui) entourer(c, r, style.accent, 2 * dp)
+        if (j.date == aujourdhui) entourer(c, r, style.repere, 2.5f * dp)
     }
 
     // ----------------------------------------------------------- Légende
