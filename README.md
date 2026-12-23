@@ -5,7 +5,7 @@
 [![GitHub license](https://img.shields.io/github/license/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/blob/main/LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/issues)
 [![GitHub stars](https://img.shields.io/github/stars/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/stargazers)
-[![Validate](https://github.com/Micka41/calendrier-automatique/actions/workflows/validate.yml/badge.svg)](https://github.com/Micka41/calendrier-automatique/actions/workflows/validate.yml)
+[![Construire](https://github.com/Micka41/calendrier-automatique/actions/workflows/construire.yml/badge.svg)](https://github.com/Micka41/calendrier-automatique/actions/workflows/construire.yml)
 
 [![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/micka41 "Buy Me A Coffee") [<img style="background:#ccc;border-radius:10px" alt="PayPal" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-color.svg" width="200" height="40px" />](https://paypal.me/mpicaud41)
 
@@ -17,9 +17,9 @@ sous Linux, Win32 sous Windows. Elle suit donc le thème, les polices et les dia
 ## Installer
 
 - **Linux** (Mint 22, Ubuntu 24.04, Debian 13 ou plus récent) :
-  `sudo apt install ./calendrier-auto_2026.12.6_amd64.deb`
+  `sudo apt install ./calendrier-auto_*_amd64.deb`
 - **Windows 10/11 64 bits** : `calendrier-auto.exe` se lance directement, sans installation.
-- **Android 10 ou plus récent** (64 bits) : ouvrir `calendrier-auto_2026.12.6.apk` et autoriser
+- **Android 10 ou plus récent** (64 bits) : ouvrir `calendrier-auto_*.apk` et autoriser
   l'installation depuis cette source.
 
 ## Ligne de commande
@@ -89,8 +89,12 @@ on obtient un APK d'essai, qui n'est pas publié.
 ### Avec GitHub
 
 `.github/workflows/construire.yml` compile les trois versions à chaque envoi sur `main` ; les
-fichiers sont dans l'onglet *Actions*. Si le numéro de `Cargo.toml` est nouveau, il crée aussi la
-release avec le `.deb`, l'`.exe` et l'APK signé.
+fichiers sont dans l'onglet *Actions*. Pour publier une version, il suffit de pousser un tag : il
+donne son numéro à l'application et crée la release avec le `.deb`, l'`.exe` et l'APK signé.
+
+```bash
+git tag 2026.12.8 && git push origin 2026.12.8
+```
 
 Au démarrage, l'application compare son numéro à celui de la dernière release de
 [Micka41/calendrier-automatique](https://github.com/Micka41/calendrier-automatique) (adresse dans
@@ -98,8 +102,9 @@ Au démarrage, l'application compare son numéro à celui de la dernière releas
 
 ## Version
 
-`année.mois.itération`, à changer uniquement dans `Cargo.toml` : 2026.12.1, puis 2026.12.2, puis
-2027.1.1. Le mois s'écrit sans zéro devant, Cargo le refuse.
+`année.mois.itération` : 2026.12.1, puis 2026.12.2, puis 2027.1.1. Le mois s'écrit sans zéro
+devant, Cargo le refuse. Sur GitHub, le numéro vient du tag. Celui de `Cargo.toml` ne sert qu'aux
+compilations faites sans tag.
 
 ## Données
 

@@ -27,7 +27,7 @@ import java.io.File
 import java.time.LocalDate
 import java.util.concurrent.Executors
 
-private const val PAGE_MAJ = "https://github.com/Micka41/calendrier_automatique/releases/latest"
+private const val PAGE_MAJ = "https://github.com/Micka41/calendrier-automatique/releases/latest"
 private const val IMPORTER = 1
 private const val PERMISSION_AGENDA = 2
 

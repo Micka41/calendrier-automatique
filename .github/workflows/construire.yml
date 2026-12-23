@@ -1,10 +1,11 @@
 # Compile le .deb, l'executable Windows et l'APK Android a chaque envoi sur main.
-# Si la version de Cargo.toml n'a pas encore ete publiee, cree aussi la release.
+# Un tag annee.mois.iteration (2026.12.7) donne sa version a l'application et publie la release.
 name: Construire
 
 on:
   push:
     branches: [main]
+    tags: ['20*']
   workflow_dispatch:
 
 permissions:
@@ -20,6 +21,16 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+
+      - name: Version du tag
+        if: github.ref_type == 'tag'
+        run: |
+          if ! [[ "$GITHUB_REF_NAME" =~ ^20[0-9]{2}\.([1-9]|1[0-2])\.(0|[1-9][0-9]?)$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME refuse : attendu annee.mois.iteration sans zero devant, ex. 2027.1.1"
+            exit 1
+          fi
+          sed -i "0,/^version = .*/s//version = \"$GITHUB_REF_NAME\"/" Cargo.toml
+          grep -m 1 '^version = ' Cargo.toml
 
       # wxWidgets est long a compiler : le garder d'une fois sur l'autre.
       - uses: actions/cache@v6
@@ -64,17 +75,12 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-      - name: Publier si la version est nouvelle
-        if: github.ref == 'refs/heads/main'
+      - name: Publier
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
-          if gh release view "$VERSION" >/dev/null 2>&1; then
-            echo "$VERSION deja publiee : rien a faire"
-          else
-            # Un APK d'essai (sans la cle de android/cle.sh) ne se publie pas.
-            rm -f dist/*_essai.apk
-            gh release create "$VERSION" dist/* --target "$GITHUB_SHA" \
-              --title "Calendrier Automatique $VERSION" --generate-notes
-          fi
+          # Un APK d'essai (sans la cle de android/cle.sh) ne se publie pas.
+          rm -f dist/*_essai.apk
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+            --title "Calendrier Automatique $GITHUB_REF_NAME" --generate-notes

@@ -3,12 +3,12 @@ members = ["android/coeur"]
 
 [package]
 name = "calendrier-auto"
-version = "2026.12.6"
+version = "2026.12.7"
 edition = "2024"
 authors = ["Mickaël Picaud"]
 description = "Calendrier Automatique : calendrier de travail posté (Linux, Windows et Android)"
 license = "GPL-3.0-only"
-repository = "https://github.com/Micka41/calendrier_automatique"
+repository = "https://github.com/Micka41/calendrier-automatique"
 publish = false
 
 [dependencies]

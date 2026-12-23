@@ -113,7 +113,7 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "calendrier-auto"
-version = "2026.12.6"
+version = "2026.12.7"
 dependencies = [
  "chrono",
  "directories",

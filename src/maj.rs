@@ -1,8 +1,8 @@
 //! Recherche d'une version plus récente dans les releases du dépôt GitHub.
 
 /// Page de la dernière version, ouverte dans le navigateur.
-pub const PAGE: &str = "https://github.com/Micka41/calendrier_automatique/releases/latest";
-pub const API: &str = "https://api.github.com/repos/Micka41/calendrier_automatique/releases/latest";
+pub const PAGE: &str = "https://github.com/Micka41/calendrier-automatique/releases/latest";
+pub const API: &str = "https://api.github.com/repos/Micka41/calendrier-automatique/releases/latest";
 
 pub const ACTUELLE: &str = env!("CARGO_PKG_VERSION");
 
