@@ -47,6 +47,7 @@ else
   install -Dm755 "$BIN" "$R/usr/bin/$NOM"
   install -Dm644 "paquet/$NOM.desktop" "$R/usr/share/applications/$NOM.desktop"
   install -Dm644 assets/icone/calendrier.png "$R/usr/share/icons/hicolor/128x128/apps/$NOM.png"
+  install -Dm644 assets/icone/calendrier.svg "$R/usr/share/icons/hicolor/scalable/apps/$NOM.svg"
   install -d "$R/usr/share/doc/$NOM"
   cat > "$R/usr/share/doc/$NOM/copyright" <<FIN
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
@@ -59,6 +60,7 @@ License: GPL-3
 FIN
   chmod 644 "$R/usr/share/doc/$NOM/copyright"
   command -v dpkg-shlibdeps >/dev/null || ko "sudo apt install dpkg-dev"
+  ARCH="$(dpkg --print-architecture)"   # amd64, ou arm64 sur une machine ARM
   # Dependances exactes, d'apres les bibliotheques reellement utilisees.
   mkdir -p "$R/debian" "$R/DEBIAN"
   printf 'Source: %s\n\nPackage: %s\nArchitecture: any\n' "$NOM" "$NOM" > "$R/debian/control"
@@ -70,7 +72,7 @@ FIN
   cat > "$R/DEBIAN/control" <<FIN
 Package: $NOM
 Version: $VERSION
-Architecture: amd64
+Architecture: $ARCH
 Maintainer: Mickael Picaud
 Installed-Size: $(du -sk "$R/usr" | cut -f1)
 Depends: $DEPS
@@ -81,8 +83,8 @@ Description: Calendrier de travail poste
  Cycles d'equipes, jours feries, vacances scolaires, impression, exports PDF,
  Excel, HTML et agenda (.ics).
 FIN
-  dpkg-deb --root-owner-group --build "$R" "dist/${NOM}_${VERSION}_amd64.deb" >/dev/null
-  ok "dist/${NOM}_${VERSION}_amd64.deb"
+  dpkg-deb --root-owner-group --build "$R" "dist/${NOM}_${VERSION}_$ARCH.deb" >/dev/null
+  ok "dist/${NOM}_${VERSION}_$ARCH.deb"
 fi
 
 echo "[4/4] Windows"

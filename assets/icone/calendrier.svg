@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icône de Linux, Windows et du README ; autres formats : generer.sh.
+       Celle d'Android, sur fond bleu, est dans android/res/. -->
+  <rect x="4" y="9" width="56" height="52" rx="6" fill="#FFF" stroke="#78909C" stroke-width="2"/>
+  <path fill="#D32F2F" d="M3 22v-7a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7v7z"/>
+  <path fill="#FFF" stroke="#78909C" stroke-width="1.5" d="M16 3h6v11h-6zM42 3h6v11h-6z"/>
+  <path fill="#FFCCCC" d="M9 26h13v9H9zM25.5 26h13v9h-13z"/>
+  <path fill="#FFFFC8" d="M42 26h13v9H42zM9 37.5h13v9H9z"/>
+  <path fill="#C8FFFF" d="M25.5 37.5h13v9h-13zM42 37.5h13v9H42z"/>
+  <path fill="#D3D3D3" d="M9 49h13v8H9zM25.5 49h13v8h-13z"/>
+</svg>

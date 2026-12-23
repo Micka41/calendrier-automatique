@@ -1,4 +1,4 @@
-# Compile le .deb, l'executable Windows et l'APK Android a chaque envoi sur main.
+# Compile les .deb, l'executable Windows et l'APK Android a chaque envoi sur main.
 # Un tag annee.mois.iteration (2026.12.7) donne sa version a l'application et publie la release.
 name: Construire
 
@@ -9,12 +9,18 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: construire-${{ github.ref }}
 
+env:
+  PAQUETS: >-
+    cmake ninja-build g++ libclang-dev pkg-config libgtk-3-dev libpng-dev libgl1-mesa-dev
+    libglu1-mesa-dev libxkbcommon-dev libexpat1-dev dpkg-dev
+
 jobs:
+  # Linux, Windows et Android.
   construire:
     # Ubuntu 24.04 et pas plus recent : le .deb exige la glibc de la machine qui le compile.
     runs-on: ubuntu-24.04
@@ -24,13 +30,7 @@ jobs:
 
       - name: Version du tag
         if: github.ref_type == 'tag'
-        run: |
-          if ! [[ "$GITHUB_REF_NAME" =~ ^20[0-9]{2}\.([1-9]|1[0-2])\.(0|[1-9][0-9]?)$ ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME refuse : attendu annee.mois.iteration sans zero devant, ex. 2027.1.1"
-            exit 1
-          fi
-          sed -i "0,/^version = .*/s//version = \"$GITHUB_REF_NAME\"/" Cargo.toml
-          grep -m 1 '^version = ' Cargo.toml
+        run: bash paquet/version-du-tag.sh "$GITHUB_REF_NAME"
 
       # wxWidgets est long a compiler : le garder d'une fois sur l'autre.
       - uses: actions/cache@v6
@@ -44,9 +44,8 @@ jobs:
       - name: Outils
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++ libclang-dev pkg-config libgtk-3-dev \
-            libpng-dev libgl1-mesa-dev libglu1-mesa-dev libxkbcommon-dev libexpat1-dev dpkg-dev \
-            gcc-mingw-w64-x86-64 nsis
+          # shellcheck disable=SC2086
+          sudo apt-get install -y $PAQUETS gcc-mingw-w64-x86-64 nsis
           rustup update stable
           rustup default stable
           rustup target add x86_64-pc-windows-gnu aarch64-linux-android
@@ -77,10 +76,60 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-      - name: Publier
+  # Linux sur ARM 64 bits (Raspberry Pi...), compile par une machine ARM.
+  arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Version du tag
         if: github.ref_type == 'tag'
+        run: bash paquet/version-du-tag.sh "$GITHUB_REF_NAME"
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: arm-${{ hashFiles('Cargo.lock') }}
+          restore-keys: arm-
+
+      - name: Outils
+        run: |
+          sudo apt-get update
+          # shellcheck disable=SC2086
+          sudo apt-get install -y $PAQUETS
+          rustup update stable
+          rustup default stable
+
+      - name: Compiler
+        run: bash construire.sh linux
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: calendrier-auto-arm
+          path: dist/
+          if-no-files-found: error
+
+  publier:
+    needs: [construire, arm]
+    # Un echec sur ARM ne doit pas bloquer les autres versions.
+    if: ${{ !cancelled() && github.ref_type == 'tag' && needs.construire.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: calendrier-auto*
+          path: dist
+          merge-multiple: true
+
+      - name: Publier
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           # Un APK d'essai (sans la cle de android/cle.sh) ne se publie pas.
           rm -f dist/*_essai.apk

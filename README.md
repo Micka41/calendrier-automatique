@@ -1,4 +1,4 @@
-# Calendrier Automatique
+# <img src="assets/icone/calendrier.svg" width="40" align="center" alt=""> Calendrier Automatique
 
 [![GitHub release](https://img.shields.io/github/release/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/releases)
 [![Maintenance](https://img.shields.io/maintenance/yes/2026.svg)](https://github.com/Micka41/calendrier-automatique)
@@ -17,10 +17,11 @@ sous Linux, Win32 sous Windows. Elle suit donc le thème, les polices et les dia
 ## Installer
 
 - **Linux** (Mint 22, Ubuntu 24.04, Debian 13 ou plus récent) :
-  `sudo apt install ./calendrier-auto_*_amd64.deb`
+  `sudo apt install ./calendrier-auto_*_amd64.deb`. Sur un ordinateur ARM 64 bits (Raspberry Pi…),
+  prendre le fichier `_arm64.deb`.
 - **Windows 10/11 64 bits** : `calendrier-auto_*_installation.exe` installe l'application pour
   l'utilisateur, sans droits d'administrateur. `calendrier-auto.exe` se lance directement, sans
-  installation.
+  installation. Ces fichiers conviennent aussi aux PC ARM sous Windows 11, qui savent les exécuter.
 - **Android 10 ou plus récent** (64 bits) : ouvrir `calendrier-auto_*.apk` et autoriser
   l'installation depuis cette source.
 
@@ -93,7 +94,7 @@ on obtient un APK d'essai, qui n'est pas publié.
 
 `.github/workflows/construire.yml` compile les trois versions à chaque envoi sur `main` ; les
 fichiers sont dans l'onglet *Actions*. Pour publier une version, il suffit de pousser un tag : il
-donne son numéro à l'application et crée la release avec le `.deb`, l'`.exe` et l'APK signé.
+donne son numéro à l'application et crée la release avec les `.deb`, l'`.exe` et l'APK signé.
 
 ```bash
 git tag 2026.12.8 && git push origin 2026.12.8
@@ -140,6 +141,7 @@ La variable `CALENDRIER_AUTO_DOSSIER` permet d'utiliser un autre dossier.
 | `src/ui/editeur.rs` | Boîte de dialogue de l'éditeur |
 | `src/cli.rs` | Ligne de commande |
 | `android/` | Application Android |
+| `assets/icone/` | Icône : `calendrier.svg`, et `generer.sh` pour les autres formats |
 | `tests/metier.rs` | Tests, dont la comparaison avec l'algorithme C# |
 
 ## Licence

@@ -69,6 +69,13 @@ Function .onInit
     SetErrorLevel 2
     Quit
   ${EndIf}
+  ; Sur un PC ARM, seul Windows 11 (version 22000) sait executer un programme x64.
+  ${If} ${IsNativeARM64}
+  ${AndIfNot} ${AtLeastBuild} 22000
+    MessageBox MB_OK|MB_ICONSTOP "Sur un PC ARM, ${NOM} demande Windows 11." /SD IDOK
+    SetErrorLevel 2
+    Quit
+  ${EndIf}
 FunctionEnd
 
 Section "${NOM}"
