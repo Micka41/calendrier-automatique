@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Calendrier Automatique
+Comment=Calendrier de travail posté
+Exec=calendrier-auto
+Icon=calendrier-auto
+Terminal=false
+Categories=Office;Calendar;
+StartupWMClass=calendrier-auto

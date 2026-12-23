@@ -1,0 +1,17 @@
+[package]
+name = "calendrier-coeur"
+version = "0.0.0" # celle de l'application est dans le Cargo.toml principal
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "calendrier"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+calendrier-auto = { path = "../.." }
+chrono = { version = "0.4", default-features = false }
+jni = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

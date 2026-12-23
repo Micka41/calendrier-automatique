@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème du téléphone (One UI, Material…), clair ou sombre selon ses réglages. -->
+    <style name="Theme" parent="@android:style/Theme.DeviceDefault.DayNight" />
+    <color name="fond_icone">#1565C0</color>
+</resources>
