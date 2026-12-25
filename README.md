@@ -1,7 +1,8 @@
 # <img src="assets/icone/calendrier.svg" width="40" align="center" alt=""> Calendrier Automatique
 
 [![GitHub release](https://img.shields.io/github/release/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/releases)
-[![Maintenance](https://img.shields.io/maintenance/yes/2026.svg)](https://github.com/Micka41/calendrier-automatique)
+[![Téléchargements](https://img.shields.io/github/downloads/Micka41/calendrier-automatique/total.svg?label=t%C3%A9l%C3%A9chargements)](https://github.com/Micka41/calendrier-automatique/releases)
+[![Maintenance](https://img.shields.io/maintenance/yes/2027.svg)](https://github.com/Micka41/calendrier-automatique)
 [![GitHub license](https://img.shields.io/github/license/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/blob/main/LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/issues)
 [![GitHub stars](https://img.shields.io/github/stars/Micka41/calendrier-automatique.svg)](https://github.com/Micka41/calendrier-automatique/stargazers)
